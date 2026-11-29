@@ -165,7 +165,7 @@
   }
 
   var raf = 0, lastTs = 0;
-  function loop(ts) { raf = requestAnimationFrame(loop); if (ts - lastTs < 50) return; lastTs = ts; drawStars(ts); }
+  function loop(ts) { raf = requestAnimationFrame(loop); if (ts - lastTs < 130) return; lastTs = ts; drawStars(ts); }
   function syncLoop() {
     var run = !reduce && starA > 0.01 && !document.hidden && tr < hz;
     if (run && !raf) raf = requestAnimationFrame(loop);
@@ -330,7 +330,7 @@
   if (window.ResizeObserver) { try { new ResizeObserver(function () { measure(); }).observe(document.body); } catch (e) {} }
   addEventListener('load', function () { measure(true); });
   var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
-  var ticking = false, gSky = null, gSurf = null, gBed = null;
+  var lastShade = '', sct = 0, ticking = false, gSky = null, gSurf = null, gBed = null;
   function apply() {
     ticking = false;
     var y = window.pageYOffset || 0;
@@ -359,10 +359,10 @@
     if (skyOff !== gSky) { gSky = skyOff; root.classList.toggle('sky-off', skyOff); }
     if (surfOff !== gSurf) { gSurf = surfOff; root.classList.toggle('surf-off', surfOff); }
     if (bedOff !== gBed) { gBed = bedOff; root.classList.toggle('bed-off', bedOff); }
-    shade.style.opacity = (Math.min(0.66, (y / (H * 1.15)) * 0.7) * (1 - 0.72 * sb)).toFixed(3);
+    var sv = (Math.min(0.66, (y / (H * 1.15)) * 0.7) * (1 - 0.72 * sb)).toFixed(2); if (sv !== lastShade) { lastShade = sv; shade.style.opacity = sv; }
     syncLoop();
   }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }
+  function onScroll() { root.classList.add('scrolling'); clearTimeout(sct); sct = setTimeout(function () { root.classList.remove('scrolling'); }, 160); if (!ticking) { ticking = true; requestAnimationFrame(apply); } }
 
   /* ---------- bintang jatuh ---------- */
   var shootTm = 0;

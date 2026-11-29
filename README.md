@@ -92,3 +92,19 @@ Titanic: muncul di horizon (langit) dan sebagai bayangan di dasar laut (`.wreck`
 - Kartu foto: sinar (blur + mix-blend), gelembung, halo berputar, foto melayang, animasi box-shadow, dan blur kaca di atas foto dimatikan di HP (statis); di PC sinar dibuat tanpa blur/blend. Animasi aktif di bagian itu 22 → 8.
 - Berkedip: tepi keras di awal tiap section (cahaya warna section) dibuat memudar; caustic & berkas sinar di HP statis (mask + animasi bersama = berkedip); navbar HP penuh solid (teks tidak tembus); konten kini ditampilkan SEBELUM masuk layar (tidak ada kotak kosong yang muncul belakangan), transisi 0,45 dtk.
 - Cache dinaikkan ke v23.
+
+## v24 — Quiet Deep (tema lagu "Don't Give Up")
+- Konsep baru: dari "misteri" menjadi sendu-penuh-harapan. Titanic (dasar laut, horizon, loading) & monster dihapus.
+- Baru: bola cahaya amber naik dari dasar (terjemahan bokeh cover lagu; periode kelipatan 76 BPM), paus samar jauh (PC), hujan tipis di permukaan, nuansa teal-slate di kedalaman. Rotasi siang/malam tidak berubah.
+- Musik: `audio/lagu_00.mp3` (Don't Give Up) jadi lagu pertama playlist. Saat bagian lagu menaik (detik 50-130 & 140-akhir), kelas `song-up` membuat cahaya lebih terang.
+- Cache dinaikkan ke v24.
+
+## v25 — Scroll mulus + loading screen "Sonar Lantern"
+- Patah-patah/kedip: backdrop-filter dimatikan di HP/tablet (kartu otomatis lebih solid), hujan diubah ke transform (GPU, sebelumnya animasi background-position yang berat), filter brightness dihapus, animasi latar dijeda selama scroll (`html.scrolling`), tulis opasitas `shade` hanya jika berubah, layer langit/laut diberi `contain`.
+- Loading screen 4 dtk baru: lentera amber berdenyut (2 ketuk lagu 76 BPM) + cincin sonar, logo menyala dari kegelapan, bola cahaya naik, penghitung kedalaman & bar amber→cyan. Hanya transform/opacity.
+- Cache dinaikkan ke v25.
+
+## v26 — Lebih ringan, fokus animasi penting
+- Dimatikan: kanvas ikan/salju/gelembung, ubur-ubur, rumput laut, burung, paus, hujan, gelembung kartu foto, kilau/napas (breathe) kartu & CTA, ping/bob tombol install & musik, ayunan sinar, lapisan caustic ke-2.
+- Dipertahankan: parallax langit-laut, siang/malam, ombak, matahari/bulan, bola cahaya lentera (HP 5, PC 7), caustic 1 lapis di PC, reveal saat scroll, loading screen, equalizer musik (statis).
+- Bintang digambar 7 FPS (sebelumnya 20). Cache v26.

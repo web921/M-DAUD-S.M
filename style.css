@@ -890,3 +890,42 @@ html.lite .sec::before{opacity:.7}
   /* navbar penuh solid: teks di bawahnya tidak tembus/berkedip */
   .nav.stuck{background:rgb(var(--tint))}
 }
+
+/* ===== v24 — Quiet Deep: cahaya di kedalaman (tema lagu "Don't Give Up", 76 BPM) ===== */
+:root{--beat:3.158s;--amb:255,176,96}
+.wreck,.hship,.ld-ship{display:none!important}
+.tone{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,38,52,.0),rgba(8,34,46,.38) 55%,rgba(6,24,34,.55))}
+.sb-glow{background:radial-gradient(ellipse 60% 55% at 60% 80%,rgba(var(--amb),.30),rgba(var(--amb),.08) 45%,transparent 72%)!important}
+.orbs{position:absolute;inset:0;overflow:hidden;opacity:calc(.55 + var(--deep-op,.2)*.4);transition:opacity 2.4s ease}
+.orbs i{position:absolute;left:var(--x);bottom:-6%;width:var(--s);height:var(--s);border-radius:50%;
+ background:radial-gradient(circle,rgba(255,236,200,.95),rgba(var(--amb),.55) 38%,rgba(var(--amb),0) 70%);
+ animation:orbup var(--d) linear var(--e) infinite;will-change:transform,opacity}
+@keyframes orbup{0%{transform:translate3d(0,0,0) scale(.8);opacity:0}12%{opacity:.9}50%{transform:translate3d(14px,-52vh,0) scale(1.05)}88%{opacity:.7}100%{transform:translate3d(-10px,-108vh,0) scale(.9);opacity:0}}
+html.song-up .orbs{opacity:1}
+.whale{position:absolute;top:34%;left:0;width:min(58vw,520px);color:#0a2230;opacity:.3;animation:whale 120s linear -40s infinite;will-change:transform}
+@keyframes whale{from{transform:translate3d(-60vw,0,0)}to{transform:translate3d(110vw,-4vh,0)}}
+@media(max-width:700px){.whale{display:none}.orbs i:nth-child(n+7){display:none}.rain{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.orbs i,.whale,.rain{animation:none}}
+
+/* ===== v25 — scroll mulus, tanpa kedip ===== */
+.rain{position:absolute;left:0;right:0;top:0;height:var(--hz,46vh);overflow:hidden;opacity:.5;pointer-events:none}
+.rain::before{content:"";position:absolute;left:-12%;right:-12%;top:-320px;height:calc(100% + 320px);background:repeating-linear-gradient(105deg,transparent 0 22px,rgba(190,220,240,.22) 22px 23px,transparent 23px 47px);animation:rainfall .79s linear infinite;will-change:transform}
+@keyframes rainfall{to{transform:translate3d(-78px,290px,0)}}
+/* animasi latar dijeda selama jari menggeser (dipulihkan 0,16 dtk setelah berhenti) */
+html.scrolling .rain::before,html.scrolling :is(.orbs i,.whale,.caustic i,.shafts i,.jelly,.kelp,.bd,.waves *,.clouds *,.glint){animation-play-state:paused!important}
+/* HP/tablet: blur kaca (backdrop-filter) penyebab utama patah & kedip dimatikan; kartu dibuat sedikit lebih solid agar tampilan tetap kaca */
+@media(max-width:899px){
+  *,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  :root{--g-bg:rgba(var(--tint),.62);--g-bg2:rgba(var(--tint),.80)}
+  .abyss,.scene{contain:layout paint}
+}
+html.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ===== v26 — kurangi animasi tidak penting (fokus: parallax, siang/malam, ombak, cahaya lentera, reveal) ===== */
+.fl,.bglow,.cta-glow,.pc-glow,.pc-halo,.pc-halo::after,.pc-ray,.pc-img,.pc-live i,.pb-dot,.pulse,
+.inst-nav .inst-ic,.inst-ring,.mus-ring,.mus-eq u,.shafts i,.kelp,.caustic .c2,.glint i{animation:none!important}
+.pc-b,.jelly,.bd,.bird,.whale,.rain,#deep{display:none!important}
+.inst-ring,.mus-ring{display:none}
+.mus-eq u{height:6px}.mus-eq u:nth-child(2){height:9px}.mus-eq u:nth-child(3){height:4px}
+.orbs i:nth-child(n+8){display:none}
+@media(max-width:700px){.orbs i:nth-child(n+6){display:none}.caustic .c1{animation:none!important}}

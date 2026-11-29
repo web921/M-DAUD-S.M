@@ -262,10 +262,13 @@ function init() {
   const bgm = $("#bgm"), mus = $("#mus");
   if (bgm && mus) {
     bgm.volume = .6;
-    /* Playlist: selalu mulai dari lagu_01 saat halaman dimuat; lagu_01 -> lagu_02 otomatis, lalu kembali ke lagu_01 */
-    const LIST = ["audio/lagu_01.mp3", "audio/lagu_02.mp3"]; let ti = 0, nx = null;
+    /* Playlist: selalu mulai dari lagu_01 saat halaman dimuat; lagu_00 (Don't Give Up) -> lagu_01 -> lagu_02 otomatis, lalu kembali ke lagu_01 */
+    const LIST = ["audio/lagu_00.mp3", "audio/lagu_01.mp3", "audio/lagu_02.mp3"]; let ti = 0, nx = null;
     const load = i => { ti = i; bgm.src = LIST[ti]; };
     load(0);
+    /* Sinkron suasana: bagian lagu yang naik (detik 50-130 & 140-akhir) -> cahaya lautan lebih terang */
+    bgm.addEventListener("timeupdate", () => { const t = bgm.currentTime, up = ti === 0 && ((t > 50 && t < 130) || t > 140); if (up !== bgm._up) { bgm._up = up; document.documentElement.classList.toggle("song-up", up); } });
+    bgm.addEventListener("pause", () => { bgm._up = false; document.documentElement.classList.remove("song-up"); });
     bgm.addEventListener("ended", () => { load((ti + 1) % LIST.length); bgm.play().catch(() => {}); });
     const setOn = on => { mus.classList.toggle("on", on); mus.setAttribute("aria-pressed", on); const t = on ? "Hentikan musik" : "Putar musik"; mus.setAttribute("aria-label", t); mus.title = t; };
     mus.addEventListener("click", () => {

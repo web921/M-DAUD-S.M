@@ -55,7 +55,7 @@
     spawnMon(true);
     if (monsterAllowed()) { mon.on = false; mon.wait = 8; } else { mon.on = false; mon.wait = 60; }
   }
-  function monsterAllowed() { return !(lite || (small && !SHOW_MONSTER_MOBILE)); }
+  function monsterAllowed() { return false; } /* v24 Quiet Deep: tanpa monster */
   function school(n, yy, dir, off) {
     var cx = { n: n, dir: dir, y0: H * yy, ya: H * .05, spd: 24 + rnd() * 12, t: off, f: [] }, i;
     for (i = 0; i < n; i++) cx.f.push({ ox: (rnd() - .5) * 150, oy: (rnd() - .5) * 70, ph: rnd() * TAU, s: 8 + rnd() * 6, sp: 5 + rnd() * 3 });
@@ -322,7 +322,7 @@
     } else { mon.wait -= dt; if (mon.wait <= 0) { if (monsterAllowed()) spawnMon(false); else mon.wait = 60; } }
     drawBubbles(time, dt, k);
   }
-  function run() { return !document.hidden && ST.vis !== false && !reduce; }
+  function run() { return false; } /* v26: kanvas ikan/salju/gelembung dimatikan (berat) */
   function sync() {
     if (run() && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
     else if (!run() && raf) { cancelAnimationFrame(raf); raf = 0; }
