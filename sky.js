@@ -1,11 +1,12 @@
 /* =====================================================================
-   M DAUD S.M — sky.js  ·  Engine "Living Sky & Deep Ocean"
+   JASADAUD.ONLINE — sky.js  ·  Engine "Ocean Infinity · Living World"
    ---------------------------------------------------------------------
    - Membaca jam LOKAL perangkat (new Date()) → fase langit, posisi
      matahari/bulan, warna langit & laut (interpolasi, bukan ganti class).
    - Update tiap 30 detik + saat tab aktif lagi. Tanpa refresh halaman.
    - Bintang = canvas ringan (berhenti saat siang / tab tidak aktif).
    - Pratinjau waktu (untuk uji desain): tambahkan  ?jam=18:30  di URL.
+   - v27: membangun KEHIDUPAN (karang, kawanan ikan, penyu, yacht) sekali; semua gerak = animasi CSS transform.
    ===================================================================== */
 (function () {
   'use strict';
@@ -111,6 +112,7 @@
   /* ---------- elemen ---------- */
   var ST = window.DeepState = window.DeepState || {};
   var abyssEl = $('abyss'), seabedEl = $('seabed'), gaugeM = $('gm'), gaugeD = $('gd'), scene = $('scene'), sunEl = $('sun'), moonEl = $('moon'), cloudsEl = $('clouds'), wavesEl = $('waves');
+  var reefEl = $('reef'), rfishEl = $('rfish'), afishEl = $('afish'), cor1 = $('corals'), cor2 = $('corals2'), jelList = [];
   var gSun = $('glintSun'), gMoon = $('glintMoon'), shade = $('shade'), shoot = $('shoot'), cvs = $('stars');
   var metaTheme = document.querySelector('meta[name=theme-color]');
   if (!scene || !sunEl) return;
@@ -219,6 +221,89 @@
     }).join('');
   }
 
+
+  /* ---------- v27: KEHIDUPAN — karang, kawanan ikan, penyu (dibangun sekali; gerak = animasi CSS transform) ---------- */
+  function mkRnd(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var CPAL = ['#ff5f8a', '#ff8a4c', '#b46bff', '#22b8e8', '#ff4d6d', '#f78fb3'], CTIP = ['#ffd0dd', '#ffe0bd', '#ead3ff', '#b9f4ff', '#ffc2cc', '#ffe0ec'], CBACK = ['#3f78b8', '#4a86c4', '#5b73bd', '#3a93b9'];
+  var CW = [15, 10.5, 7.2, 5];
+  /* karang digambar dari goresan (stroke) yang dikelompokkan per warna & tebal => hanya ±30 elemen SVG, statis */
+  function coralArt(seed, n) {
+    var r = mkRnd(seed), out = '<defs><linearGradient id="cr' + seed + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4a82"/><stop offset=".55" stop-color="#06284f"/><stop offset="1" stop-color="#031230" stop-opacity="0"/></linearGradient></defs>';
+    out += '<path d="M0 220V170Q90 152 190 172T400 166T620 174T820 162T1010 172T1200 160V220Z" fill="url(#cr' + seed + ')"/>';
+    function branch(G, x, y, len, ang, dep, maxd, key) {
+      var x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len, k = key + '_' + dep;
+      var seg = 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+      G[k] = (G[k] || '') + seg;
+      if (dep >= maxd - 1 && key[0] === 'f') G['tip' + key + '_' + dep] = (G['tip' + key + '_' + dep] || '') + seg;
+      if (dep < maxd) {
+        branch(G, x2, y2, len * .8, ang - .3 - r() * .2, dep + 1, maxd, key); branch(G, x2, y2, len * .78, ang + .28 + r() * .24, dep + 1, maxd, key);
+        if (r() < .5) branch(G, x2, y2, len * .62, ang + (r() - .5) * .16, dep + 1, maxd, key);
+      }
+    }
+    [[.72, 0, .85], [1.15, 1, 1]].forEach(function (L) {
+      var sc = L[0], front = L[1], G = {}, extra = '', i;
+      var nn = front ? Math.round(n * .85) : n;
+      for (i = 0; i < nn; i++) {
+        var x = (i + .5) / nn * 1200 + (r() - .5) * 70, y = (front ? 184 : 172) + r() * 14, c = (r() * 6) | 0, key = front ? 'f' + c : 'b' + (c & 3), t = r();
+        if (t < .42) branch(G, x, y, (26 + r() * 26) * sc, -1.5708 + (r() - .5) * .4, 0, 3, key);
+        else if (t < .64) {                                     /* kipas laut */
+          var k, kk = 'p' + key, d = '';
+          for (k = -5; k <= 5; k++) { var a = -1.5708 + k * .17, ln = (44 + r() * 14) * sc; d += 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L' + (x + Math.cos(a) * ln).toFixed(1) + ' ' + (y + Math.sin(a) * ln).toFixed(1); }
+          for (k = 0; k < 2; k++) { var f = .55 + k * .4, ln2 = 52 * sc * f; d += 'M' + (x + Math.cos(-1.5708 - .85) * ln2).toFixed(1) + ' ' + (y + Math.sin(-1.5708 - .85) * ln2).toFixed(1) + 'Q' + x.toFixed(1) + ' ' + (y - ln2 * 1.25).toFixed(1) + ' ' + (x + Math.cos(-1.5708 + .85) * ln2).toFixed(1) + ' ' + (y + Math.sin(-1.5708 + .85) * ln2).toFixed(1); }
+          G[kk + '_3'] = (G[kk + '_3'] || '') + d;
+        } else if (t < .74) {                                   /* spons tabung */
+          var m, tk = 'u' + key; for (m = 0; m < 4; m++) { var tx = x + (m - 1.5) * 13 * sc, th = (20 + r() * 30) * sc; G[tk + '_0'] = (G[tk + '_0'] || '') + 'M' + tx.toFixed(1) + ' ' + y.toFixed(1) + 'L' + tx.toFixed(1) + ' ' + (y - th).toFixed(1); }
+        } else {                                                /* karang otak */
+          var rx = (26 + r() * 20) * sc, ry = rx * .62, col = front ? CPAL[c] : CBACK[c & 3];
+          extra += '<ellipse cx="' + x.toFixed(0) + '" cy="' + (y - ry * .35).toFixed(0) + '" rx="' + rx.toFixed(0) + '" ry="' + ry.toFixed(0) + '" fill="' + col + '"' + (front ? '' : ' opacity=".8"') + '/>';
+          if (front) extra += '<path d="M' + (x - rx * .6).toFixed(0) + ' ' + (y - ry * .7).toFixed(0) + 'Q' + x.toFixed(0) + ' ' + (y - ry * 1.5).toFixed(0) + ' ' + (x + rx * .6).toFixed(0) + ' ' + (y - ry * .7).toFixed(0) + 'M' + (x - rx * .75).toFixed(0) + ' ' + (y - ry * .2).toFixed(0) + 'Q' + x.toFixed(0) + ' ' + (y - ry * .95).toFixed(0) + ' ' + (x + rx * .75).toFixed(0) + ' ' + (y - ry * .2).toFixed(0) + '" stroke="' + CTIP[c] + '" stroke-opacity=".6" stroke-width="2" fill="none" stroke-linecap="round"/>';
+        }
+      }
+      out += '<g' + (front ? '' : ' opacity=".85"') + '>' + extra;
+      for (var key2 in G) {
+        var parts = key2.split('_'), kind = parts[0], dep = +parts[1], ci = front ? +(kind.slice(-1)) : +(kind.slice(-1)) & 3, tip = kind.slice(0, 3) === 'tip';
+        var col2 = tip ? CTIP[ci] : front ? CPAL[ci] : CBACK[ci], wd = (kind[0] === 'u' ? 13 : CW[dep]) * (sc > 1 ? 1 : .8) * (tip ? .55 : 1);
+        out += '<path d="' + G[key2] + '" stroke="' + col2 + '" stroke-width="' + wd.toFixed(1) + '" stroke-linecap="round" fill="none"/>';
+        if (front && kind[0] === 'u') out += '<path d="' + G[key2] + '" stroke="' + CTIP[ci] + '" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" fill="none"/>';
+      }
+      out += '</g>';
+    });
+    return out;
+  }
+  var FP = { y: ['#ffd43b', '#ff9f1c'], b: ['#5fe3ff', '#2f84e6'], o: ['#ff935c', '#e0522b'], s: ['#d6ebff', '#86a9d6'], g: ['#a4efae', '#3da86b'] };
+  function school(o) {
+    var pl = FP[o.k], i, h = '<div class="school' + (o.rev ? ' rev' : '') + '" style="--y:' + o.y + '%;--du:' + o.du + 's;--de:-' + o.de + 's;--w:' + o.w + 'px;--h:' + o.h + 'px;--o:' + o.op + ';--bb:' + (4.5 + rnd() * 3).toFixed(1) + 's;--x0:' + ((10 + rnd() * 70) | 0) + 'vw"><div class="sw">';
+    for (i = 0; i < o.n; i++) {
+      var sz = o.sz * (.82 + rnd() * .36);
+      h += '<svg class="fsh" viewBox="0 0 60 34" style="left:' + (rnd() * (o.w - sz)).toFixed(0) + 'px;top:' + (rnd() * (o.h - sz * .57)).toFixed(0) + 'px;width:' + sz.toFixed(0) + 'px;--fb:' + pl[0] + ';--ff:' + pl[1] + '"><use href="#fish"/></svg>';
+    }
+    return h + '</div></div>';
+  }
+  function buildLife() {
+    var small = W < 700, h = '';
+    if (rfishEl) {
+      if (lite) h = school({ n: 4, k: 'y', y: 44, du: 90, de: 30, rev: 0, w: 110, h: 54, sz: 26, op: 1 });
+      else {
+        h = school({ n: small ? 4 : 6, k: 'y', y: 38, du: 70, de: 22, rev: 0, w: small ? 110 : 170, h: small ? 54 : 78, sz: small ? 26 : 34, op: 1 }) +
+            school({ n: small ? 5 : 8, k: 'b', y: 60, du: 92, de: 61, rev: 1, w: small ? 120 : 190, h: small ? 56 : 84, sz: small ? 20 : 26, op: .9 });
+        if (!small) h += school({ n: 4, k: 'o', y: 22, du: 110, de: 15, rev: 0, w: 130, h: 60, sz: 24, op: .75 });
+      }
+      rfishEl.innerHTML = h;
+    }
+    if (afishEl) afishEl.innerHTML = lite ? '' :
+      school({ n: small ? 5 : 8, k: 's', y: 30, du: 62, de: 18, rev: 1, w: small ? 130 : 210, h: small ? 60 : 90, sz: small ? 24 : 32, op: .9 }) +
+      school({ n: small ? 4 : 6, k: 'b', y: 72, du: 78, de: 50, rev: 0, w: small ? 110 : 170, h: small ? 54 : 70, sz: small ? 22 : 28, op: .85 }) +
+      (small ? '' : school({ n: 6, k: 'g', y: 52, du: 96, de: 70, rev: 1, w: 170, h: 70, sz: 28, op: .75 }));
+    var tu = $('turtle'); if (tu) tu.style.setProperty('--ty', (small ? 56 : 48) + '%');
+    if (cor1) cor1.innerHTML = coralArt(7, small ? 7 : 11);
+    if (cor2) cor2.innerHTML = coralArt(23, small ? 6 : 10);
+    if (abyssEl) {
+      var j1 = abyssEl.querySelector('.jelly.j1');
+      if (j1 && !abyssEl.querySelector('.jelly.j2') && !lite && !small) { var c = j1.cloneNode(true); c.className = 'jelly j2'; j1.parentNode.insertBefore(c, j1.nextSibling); }
+      jelList = [].slice.call(abyssEl.querySelectorAll('.jelly'));
+    }
+  }
+
   /* ---------- update utama ---------- */
   var first = true, infoEl = $('skyInfo');
   /* set kilau yang tidak terlihat dijeda (setelah fade-out selesai) agar tidak membuang tenaga */
@@ -276,6 +361,9 @@
     rayV = 0.14 + 0.5 * dayK * (1 - nk) + 0.1 * nk; bioV = 0.35 + 0.65 * nk;
     RS.setProperty('--ray', rayV.toFixed(2));
     RS.setProperty('--bio', bioV.toFixed(2));
+    RS.setProperty('--ship', rgb(mix(mix([246, 249, 253], [255, 214, 178], warm * .7), [78, 94, 140], nk)));
+    RS.setProperty('--ship-sh', rgb(mix(mix([176, 192, 214], [196, 140, 120], warm * .7), [34, 44, 78], nk)));
+    lifeV = 0.6 + 0.4 * (1 - nk); RS.setProperty('--life-op', lifeV.toFixed(2));
     fade();
     ST.nk = nk; ST.day = dayK;
     RS.setProperty('--mist-op', (0.14 + 0.2 * Math.max(nk, warm * smooth(-0.1, 0.1, alt) * 0.7)).toFixed(2));
@@ -297,7 +385,7 @@
 
   /* ---------- scroll: laut makin dalam, langit naik pelan (parallax) ---------- */
   /* tinggi dokumen di-cache (untuk menghitung kedalaman selam 0..1) */
-  var docH = 0, lastDepth = -1, lastDv = -1, lastCr = -1, curP = 0, curCr = 0, rayV = .3, bioV = .8, lastDocSet = -1, maxTr = 0;
+  var docH = 0, lastDepth = -1, lastDv = -1, lastCr = -1, curP = 0, curCr = 0, rayV = .3, bioV = .8, lifeV = 1, gAb = null, lastDocSet = -1, maxTr = 0;
   var K_PAR = 0.7;
   var elCau = abyssEl && abyssEl.querySelector('.caustic'), elShf = abyssEl && abyssEl.querySelector('.shafts'), elJel = abyssEl && abyssEl.querySelector('.jelly'), elDm = $('dmist');
   /* kabut/caustics/berkas/ubur-ubur: opasitas langsung di elemennya (BUKAN lewat variabel CSS di .abyss,
@@ -306,7 +394,8 @@
     var p = curP, cr = curCr;
     if (elCau) elCau.style.opacity = (rayV * .7 * (1 - p * .92) * (.04 + .96 * cr)).toFixed(3);
     if (elShf) elShf.style.opacity = (rayV * (1 - p * .9) * (.05 + .95 * cr)).toFixed(3);
-    if (elJel) elJel.style.opacity = (bioV * .8 * cr).toFixed(3);
+    for (var ji = 0; ji < jelList.length; ji++) jelList[ji].style.opacity = ((.45 + .55 * bioV) * cr).toFixed(3);
+    if (afishEl) afishEl.style.opacity = (cr * lifeV).toFixed(3);
     if (elDm) elDm.style.opacity = cr.toFixed(3);
   }
   /* variabel rentang scroll untuk animasi scroll-timeline (hanya diubah saat resize / tinggi halaman berubah jauh) */
@@ -350,11 +439,12 @@
     if (gaugeM) {
       var d = Math.round(p * 380) * 10;
       if (d !== lastDepth) {
-        lastDepth = d; gaugeM.textContent = fmt(d) + ' m' + (p > 0.965 ? ' · Titanic' : '');
+        lastDepth = d; gaugeM.textContent = fmt(d) + ' m' + (p > 0.965 ? ' · Dasar laut' : '');
         gaugeD.style.top = (p * 100).toFixed(1) + '%';
       }
     }
     /* hemat baterai & CPU: jeda animasi CSS yang sedang tidak terlihat */
+    var abOff = cr < 0.02; if (abOff !== gAb) { gAb = abOff; root.classList.toggle('abyss-off', abOff); }
     var skyOff = tr >= hz, surfOff = tr >= hz + H * 0.66, bedOff = sb < 0.03;
     if (skyOff !== gSky) { gSky = skyOff; root.classList.toggle('sky-off', skyOff); }
     if (surfOff !== gSurf) { gSurf = surfOff; root.classList.toggle('surf-off', surfOff); }
@@ -389,7 +479,7 @@
   function goLite(why) {
     if (lite) return; lite = true; root.classList.add('lite'); root.dataset.perf = why || 'auto';
     try { sessionStorage.setItem('jd-lite', '1'); } catch (e) {}
-    layout(); buildWaves(); buildClouds(); update(); apply();
+    layout(); buildWaves(); buildClouds(); buildLife(); update(); apply();
     if (ST.setLite) ST.setLite();
   }
   function watchFps() {
@@ -412,7 +502,7 @@
   var timer = 0;
   function init() {
     root.classList.add('notrans');
-    layout(); buildWaves(); buildClouds(); update(); apply();
+    layout(); buildWaves(); buildClouds(); buildLife(); update(); apply();
     requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('notrans'); }); });
     timer = setInterval(function () { if (!document.hidden) update(); }, SPEED ? 1000 : 30000);
     if (!reduce) scheduleShoot();
@@ -427,7 +517,7 @@
       clearTimeout(rt);
       rt = setTimeout(function () {
         if (innerWidth === lastW && Math.abs(innerHeight - lastH) < lastH * 0.12) return; // abaikan bar alamat HP
-        root.classList.add('notrans'); layout(); buildClouds(); update(); apply();
+        root.classList.add('notrans'); layout(); buildClouds(); buildLife(); update(); apply();
         requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('notrans'); }); });
       }, 180);
     });

@@ -1,4 +1,4 @@
-# JasaDaud.online — Living Sky & Deep Ocean
+# JasaDaud.online — Ocean Infinity · Living World (Living Sky & Deep Ocean)
 
 Isi website sama dengan RAJIB-DIGITAL-v6 (menu, hero, layanan, 19 portfolio, tentang, proses, FAQ, CTA, kontak, footer). Tampilan & konsep tetap langit/laut hidup (`sky.js`) mengikuti jam perangkat.
 
@@ -6,7 +6,7 @@ Isi website sama dengan RAJIB-DIGITAL-v6 (menu, hero, layanan, 19 portfolio, ten
 - FAQ ada di `index.html` (`id="faqlist"`) dan JSON-LD FAQ.
 - Domain tetap `jasadaud.online` (file `CNAME`, canonical, og:url).
 - Upload SEMUA isi folder ke root repo; hapus file lama (`img/testi`, `img/arsip`, dll).
-- Setelah update: naikkan `VER` di `sw.js` dan `?v=` di `index.html` (sekarang v11).
+- Setelah update: naikkan `VER` di `sw.js` dan `?v=` di `index.html`, `SHELL` di `sw.js` (sekarang v27).
 - Uji waktu: `?jam=18:30` atau `?jam=05:00&speed=3600`.
 
 
@@ -108,3 +108,28 @@ Titanic: muncul di horizon (langit) dan sebagai bayangan di dasar laut (`.wreck`
 - Dimatikan: kanvas ikan/salju/gelembung, ubur-ubur, rumput laut, burung, paus, hujan, gelembung kartu foto, kilau/napas (breathe) kartu & CTA, ping/bob tombol install & musik, ayunan sinar, lapisan caustic ke-2.
 - Dipertahankan: parallax langit-laut, siang/malam, ombak, matahari/bulan, bola cahaya lentera (HP 5, PC 7), caustic 1 lapis di PC, reveal saat scroll, loading screen, equalizer musik (statis).
 - Bintang digambar 7 FPS (sebelumnya 20). Cache v26.
+
+
+## v27 — Living Reef: jauh lebih hidup & nyata, tetap ringan
+**Yang baru terlihat**
+- **Yacht berlayar** di laut (SVG, bergoyang di ombak, ada jejak buih & pantulan). Warna badan kapal mengikuti jam (putih siang → keemasan senja → gelap malam) dan **lampu jendela menyala saat malam**.
+- **Zona bawah air langsung di hero**: sinar matahari menembus air, **penyu laut** berenang (sirip mengayuh), **kawanan ikan** (kuning/biru/oranye), dan **terumbu karang** (karang cabang, kipas laut, spons tabung, karang otak) yang dibangun otomatis oleh `sky.js` (`coralArt`).
+- **Matahari berpendar**: sinar berputar sangat pelan. **Camar** terbang kembali (siang).
+- **Kedalaman**: 3 kawanan ikan, 2 ubur-ubur bercahaya, salju laut (marine snow), rumput laut bergoyang, karang di dasar laut. Label dasar "Titanic" diganti "Dasar laut".
+- Zona terumbu menggelap otomatis saat senja/malam (variabel `--life-op`).
+
+**Kenapa tetap ringan**
+- Semua gerak = animasi **CSS transform/opacity** (dikerjakan compositor browser, bukan JavaScript). JS hanya membangun elemen sekali.
+- Tidak ada gambar/font/library baru. Semua visual baru adalah SVG/CSS (±+15 KB total, sebelum gzip).
+- Animasi dijeda otomatis saat: elemen di luar layar (`sky-off`, `surf-off`, `abyss-off`), tab tidak aktif, atau sedang scroll. `prefers-reduced-motion` = pose diam.
+- Mode `lite` (HP lemah / hemat data / FPS rendah): ikan 1 kawanan, tanpa sinar matahari, tanpa ikan kedalaman & ubur-ubur, tanpa goyangan sirip. Governor FPS lama tetap berjalan.
+- Hasil ukur (Chromium, 5 detik diam): CPU main-thread di hero naik ±1%, di kedalaman justru turun (lapisan kedalaman dijeda saat di permukaan).
+
+**Perubahan lain**
+- Hero: judul tetap **"Solusi Digital untuk Bisnis yang Lebih Menjual."** (tidak lagi berganti kata); statistik: 19+ Proyek Nyata · 6 Kategori Layanan · 100% Responsive HP & PC.
+- Layanan: bento asimetris di layar ≥1100px (4+2 / 2+4 / 3+3); HP & tablet tetap 1–2 kolom.
+- Loading screen dipersingkat 4 dtk → ±2,3 dtk.
+- **`sw.js` ditulis ulang** (file di ZIP sebelumnya kosong): halaman network-first, aset stale-while-revalidate, audio tidak di-cache, cache lama otomatis dihapus. Versi cache `jasadaud-v27`.
+- Titanic (siluet yang sudah lama disembunyikan) dihapus dari HTML/CSS.
+
+**Mengatur kehidupan** (`sky.js`, fungsi `buildLife`): jumlah/kecepatan kawanan ikan ada di pemanggilan `school({...})` (`n` = jumlah ikan, `du` = durasi seberang layar, `y` = tinggi %). Ukuran/posisi yacht: variabel `--yw` & `--wl` pada `.yacht` di `style.css`. Penyu: `.turtle`.

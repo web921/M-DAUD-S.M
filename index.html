@@ -47,7 +47,7 @@ html.ld:not(.ldgo) main,html.ld:not(.ldgo) .nav,html.ld:not(.ldgo) .prog,html.ld
 #loader i,#loader div{backface-visibility:hidden}
 /* hanya transform & opacity (GPU) — halus walau halaman sedang memuat. Ketukan = 1,58 dtk (2 ketuk lagu 76 BPM) */
 .ld-bg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 0%,#0f3a4d,#06202d 45%,#020a12 80%)}
-.ld-sh{position:absolute;top:-10%;left:50%;width:46vw;max-width:340px;height:90%;margin-left:-23vw;background:linear-gradient(180deg,rgba(150,225,240,.20),transparent 75%);transform-origin:50% 0;opacity:0;animation:ldsh 4s ease-out forwards}
+.ld-sh{position:absolute;top:-10%;left:50%;width:46vw;max-width:340px;height:90%;margin-left:-23vw;background:linear-gradient(180deg,rgba(150,225,240,.20),transparent 75%);transform-origin:50% 0;opacity:0;animation:ldsh 2.4s ease-out forwards}
 .ld-sh:nth-child(3){margin-left:-52vw;transform:rotate(14deg);animation-delay:.2s}.ld-sh:nth-child(4){margin-left:6vw;transform:rotate(-12deg);animation-delay:.4s}
 @keyframes ldsh{0%{opacity:0}30%{opacity:.9}100%{opacity:.35}}
 .ld-main{position:relative;display:flex;flex-direction:column;align-items:center;width:min(86vw,360px)}
@@ -69,7 +69,7 @@ html.ld:not(.ldgo) main,html.ld:not(.ldgo) .nav,html.ld:not(.ldgo) .prog,html.ld
 .ld-row{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:rgba(255,255,255,.65)}
 .ld-row b{font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
 .ld-bar{height:3px;margin-top:10px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
-.ld-bar i{display:block;height:100%;transform-origin:0 50%;background:linear-gradient(90deg,#ffb066,#ffe2b8 60%,#7fe3f0);transform:scaleX(0);animation:ldbar 3.5s cubic-bezier(.3,.1,.3,1) forwards}
+.ld-bar i{display:block;height:100%;transform-origin:0 50%;background:linear-gradient(90deg,#ffb066,#ffe2b8 60%,#7fe3f0);transform:scaleX(0);animation:ldbar 1.8s cubic-bezier(.3,.1,.3,1) forwards}
 @keyframes ldbar{to{transform:scaleX(1)}}
 .ld-msg{margin-top:12px;text-align:center;font-size:12.5px;color:rgba(255,255,255,.72);min-height:1.3em}
 .ld-mote{position:absolute;bottom:-12px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#ffe6c4,rgba(255,176,96,.5) 45%,transparent 70%);opacity:0;animation:ldmote 3.6s linear infinite}
@@ -78,17 +78,17 @@ html.ld:not(.ldgo) main,html.ld:not(.ldgo) .nav,html.ld:not(.ldgo) .prog,html.ld
 @media(prefers-reduced-motion:reduce){.ld-orb,.ld-ring,.ld-mote,.ld-sh{animation:none!important}.ld-orb,.ld-logo,.ld-brand,.ld-tag,.ld-depth{opacity:1;transform:none}.ld-ring,.ld-mote{display:none}.ld-bar i{animation-duration:.01s}}
 </style>
 <noscript><style>#loader{display:none!important}html.ld{overflow:auto}</style></noscript>
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"JasaDaud.online","url":"https://jasadaud.online/","image":"https://jasadaud.online/img/preview-v3.jpg","telephone":"+6285697321423","description":"Jasa pembuatan website, sistem informasi, dashboard dan solusi digital untuk bisnis.","areaServed":"ID","sameAs":[]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Berapa biaya pembuatan website?", "acceptedAnswer": {"@type": "Answer", "text": "Setiap bisnis punya kebutuhan berbeda, jadi biaya disusun sesuai fitur, kompleksitas, dan jenis project Anda, bukan paket seragam yang membuat Anda membayar fitur yang tidak dipakai. Ceritakan ide Anda lewat WhatsApp dan Anda akan menerima penawaran yang jelas sebelum pengerjaan dimulai. Konsultasi awal 100% gratis."}}, {"@type": "Question", "name": "Berapa lama website selesai dikerjakan?", "acceptedAnswer": {"@type": "Answer", "text": "Tergantung ruang lingkupnya. Website profil atau katalog umumnya lebih cepat, sedangkan sistem dengan dashboard, booking, atau database memerlukan tahapan yang lebih panjang. Estimasi waktu disepakati sejak awal, dan Anda bisa memantau perkembangannya di setiap tahap."}}, {"@type": "Question", "name": "Apakah website nyaman dibuka di HP?", "acceptedAnswer": {"@type": "Answer", "text": "Sangat nyaman. Setiap website dirancang mobile-first: tampil rapi di HP, tablet, dan desktop, ringan saat dibuka, dan tombolnya mudah disentuh. Ini penting karena sebagian besar calon pelanggan kini mencari bisnis lewat HP."}}, {"@type": "Question", "name": "Bisakah website dipasang seperti aplikasi di HP?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Dengan teknologi PWA, website dapat dipasang ke layar utama HP lengkap dengan ikon sendiri, terbuka layaknya aplikasi, dan tetap bisa diakses saat koneksi lemah. Website JasaDaud.online ini sendiri sudah mendukungnya: ketuk tombol Install untuk mencobanya."}}, {"@type": "Question", "name": "Jenis website apa saja yang bisa dibuat?", "acceptedAnswer": {"@type": "Answer", "text": "Website bisnis dan company profile, katalog produk, toko online, sistem booking dan antrean, sistem informasi, dashboard monitoring, hingga aplikasi web khusus. Lihat 19+ project nyata di bagian Portfolio, semuanya bisa dicoba langsung."}}, {"@type": "Question", "name": "Apakah bisa menambah fitur setelah website selesai?", "acceptedAnswer": {"@type": "Answer", "text": "Bisa. Tersedia layanan maintenance dan pengembangan untuk perbaikan, update konten, penambahan fitur, dan optimasi. Website Anda dibangun agar mudah berkembang mengikuti pertumbuhan bisnis."}}, {"@type": "Question", "name": "Bagaimana dengan domain dan hosting?", "acceptedAnswer": {"@type": "Answer", "text": "Website dipublikasikan hingga benar-benar siap digunakan. Opsi domain dan hosting dibahas bersama sesuai kebutuhan dan anggaran Anda, sehingga Anda tidak perlu bingung soal teknis."}}, {"@type": "Question", "name": "Bagaimana cara memulai?", "acceptedAnswer": {"@type": "Answer", "text": "Cukup tiga langkah: klik tombol WhatsApp, ceritakan kebutuhan dan target bisnis Anda, lalu kita susun rencana dan penawaran yang sesuai. Alur lengkapnya bisa dilihat di bagian Proses Kerja."}}]}</script>
 <script>document.documentElement.classList.add('js','ld');</script>
-<script src="sky.js?v=26" defer></script>
-<script src="deep.js?v=26" defer></script>
-<script src="script.js?v=26" defer></script>
+<script src="sky.js?v=27" defer></script>
+<script src="deep.js?v=27" defer></script>
+<script src="script.js?v=27" defer></script>
 </head>
 <body>
 
-<!-- ============ LOADING SCREEN (4 detik) ============ -->
+<!-- ============ LOADING SCREEN (±2,3 detik) ============ -->
 <div id="loader" role="status" aria-live="polite" aria-label="Memuat JasaDaud.online">
   <div class="ld-bg"></div>
   <i class="ld-sh"></i><i class="ld-sh"></i><i class="ld-sh"></i>
@@ -108,8 +108,8 @@ html.ld:not(.ldgo) main,html.ld:not(.ldgo) .nav,html.ld:not(.ldgo) .prog,html.ld
 </div>
 <script>
 (function(){
-  var L=document.getElementById('loader'),m=document.getElementById('ldm'),t=document.getElementById('ldt'),D=4000,FADE=500,t0=Date.now(),done=false,last=0;
-  var msgs=['Menyalakan lentera…','Menyelam lebih dalam…','Menyusun solusi untuk Anda…','Cahaya ditemukan.'];
+  var L=document.getElementById('loader'),m=document.getElementById('ldm'),t=document.getElementById('ldt'),D=2300,FADE=450,t0=Date.now(),done=false,last=0;
+  var msgs=['Menyalakan lentera…','Menyelam lebih dalam…','Cahaya ditemukan.'];
   function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' m'}
   function tick(now){
     if(done)return;
@@ -142,24 +142,34 @@ html.ld:not(.ldgo) main,html.ld:not(.ldgo) .nav,html.ld:not(.ldgo) .prog,html.ld
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:rgb(var(--foam));stop-opacity:.30"/><stop offset="1" style="stop-color:rgb(var(--foam));stop-opacity:0"/></linearGradient>
-<symbol id="titanic" viewBox="0 0 640 168">
-      <g style="fill:var(--sil);stroke:var(--rim);stroke-width:1.2;stroke-linejoin:round">
-        <path d="M6 98L52 98L572 94Q606 92 634 64Q630 110 586 146Q562 162 520 165L62 166Q34 164 22 146Q10 128 6 98Z"/>
-        <rect x="58" y="84" width="508" height="14"/><rect x="92" y="73" width="432" height="11"/><rect x="136" y="63" width="344" height="10"/>
-        <rect x="498" y="70" width="40" height="14"/><rect x="514" y="61" width="18" height="9"/>
-        <path d="M172 64L175 27Q185 22 195 27L198 64Z"/><path d="M236 64L239 27Q249 22 259 27L262 64Z"/><path d="M300 64L303 27Q313 22 323 27L326 64Z"/><path d="M364 64L367 27Q377 22 387 27L390 64Z"/>
-        <path d="M548 74V20M96 84V28" fill="none" stroke-width="2.2"/>
-        <path d="M548 22L632 66M548 22L516 74M96 30L8 96M96 30L132 84" fill="none" stroke-width=".7" opacity=".6"/>
-        <path d="M470 63V50M464 50H478M150 63V52M144 52H158" fill="none" stroke-width="1.6"/>
-        <path d="M110 73h10v-5h-10zM130 73h10v-5h-10z" stroke-width=".6"/>
-      </g>
-      <g fill="none" stroke-width="1" style="stroke:var(--rim)" opacity=".8"><path d="M175.4 33H194.6M174.6 39H195.4"/><path d="M239.4 33H258.6M238.6 39H259.4"/><path d="M303.4 33H322.6M302.6 39H323.4"/><path d="M367.4 33H386.6M366.6 39H387.4"/></g>
-      <g fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 7.5" style="stroke:rgb(255,214,140);stroke-opacity:var(--lit-op)">
-        <path d="M44 126H582"/><path d="M40 138H570"/><path d="M72 104H548"/><path d="M118 78.5H500"/><path d="M160 68H462"/>
-      </g>
-      <g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 11" style="stroke:rgb(255,236,190);stroke-opacity:var(--lit-op)"><path d="M72 91H552"/></g>
+<symbol id="fish" viewBox="0 0 60 34">
+      <path d="M10 17L0 5Q5 17 0 29Z" style="fill:var(--ff,#ff9f1c)"/>
+      <path d="M14 9Q27 -1 41 7L36 10Q26 6 14 9Z" style="fill:var(--ff,#ff9f1c)"/>
+      <path d="M18 25Q28 34 38 25Q28 28 18 25Z" style="fill:var(--ff,#ff9f1c)"/>
+      <path d="M8 17C12 6 28 2 40 8C47 11 52 15 56 17C52 19 47 23 40 26C28 32 12 28 8 17Z" style="fill:var(--fb,#ffd43b)"/>
+      <path d="M10 14C16 6 30 4 40 9C32 8 18 9 10 14Z" fill="#000" opacity=".16"/>
+      <path d="M12 22C20 28 34 28 44 23C34 26 20 25 12 22Z" fill="#fff" opacity=".3"/>
+      <circle cx="45" cy="14" r="2.5" fill="#fff"/><circle cx="45.6" cy="14.2" r="1.2" fill="#04122a"/>
     </symbol>
-    <radialGradient id="jg" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#d4f8ff" stop-opacity=".95"/><stop offset=".55" stop-color="#63d6ff" stop-opacity=".5"/><stop offset="1" stop-color="#8a6cff" stop-opacity=".22"/></radialGradient>
+    <linearGradient id="yhull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" style="stop-color:var(--ship-sh,#b9c8da)"/></linearGradient>
+    <linearGradient id="yfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="ymask" maskUnits="userSpaceOnUse" x="0" y="114" width="600" height="36"><rect x="0" y="114" width="600" height="36" fill="url(#yfade)"/></mask>
+    <g id="ybody">
+      <path d="M6 86L412 84L404 108Q400 114 388 114L48 114Q30 108 6 86Z" style="fill:var(--ship,#f4f8fc)"/>
+      <path d="M6 86L412 84L411 90L12 92Z" fill="#fff" opacity=".55"/>
+      <path d="M30 103L406 99L404 108Q400 114 388 114L48 114Q38 110 30 103Z" fill="#0d2a55"/>
+      <path d="M32 100L406 96" stroke="#ffd166" stroke-width="1.4" fill="none" opacity=".9"/>
+      <path d="M70 84L110 62L350 62L388 84Z" style="fill:var(--ship,#f4f8fc)"/>
+      <path d="M118 62L150 44L316 44L344 62Z" style="fill:var(--ship,#f4f8fc)"/>
+      <path d="M170 44L190 30L290 30L304 44Z" style="fill:var(--ship,#f4f8fc)"/>
+      <path d="M70 84L110 62L350 62L388 84L388 86L70 86Z" style="fill:var(--ship-sh,#b9c8da)" opacity=".35"/>
+      <path d="M120 70h220v8H120z" fill="#12335f"/><path d="M158 50h150v7H158z" fill="#12335f"/><path d="M192 33L288 33L296 42L184 42Z" fill="#12335f"/>
+      <g style="fill:#ffd88a;opacity:var(--lit-op,0)"><path d="M120 70h220v8H120z"/><path d="M158 50h150v7H158z"/><path d="M192 33L288 33L296 42L184 42Z"/></g>
+      <path d="M120 70h220M158 50h150" stroke="#fff" stroke-opacity=".4" stroke-width=".8" fill="none" stroke-dasharray="1 17"/>
+      <path d="M240 30V8M222 20L258 20M232 12H250" stroke="#d9e4f1" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="240" cy="6" r="3" fill="#ff5d5d" opacity=".95"/>
+      <path d="M40 84L110 84" stroke="#fff" stroke-width="1" opacity=".6"/>
+    </g>
+  <radialGradient id="jg" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#d4f8ff" stop-opacity=".95"/><stop offset=".55" stop-color="#63d6ff" stop-opacity=".5"/><stop offset="1" stop-color="#8a6cff" stop-opacity=".22"/></radialGradient>
     <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14386a"/><stop offset=".25" stop-color="#0a2347"/><stop offset=".7" stop-color="#030d20"/><stop offset="1" stop-color="#010309"/></linearGradient>
   </defs>
 </svg>
@@ -171,7 +181,7 @@ html.ld:not(.ldgo) main,html.ld:not(.ldgo) .nav,html.ld:not(.ldgo) .prog,html.ld
       <div class="milky"></div>
       <canvas id="stars"></canvas>
       <div class="hglow" id="hglow"></div>
-      <div class="sun" id="sun"><i class="sun-halo"></i><i class="sun-bloom"></i><i class="sun-core"></i></div>
+      <div class="sun" id="sun"><i class="sun-rays"></i><i class="sun-halo"></i><i class="sun-bloom"></i><i class="sun-core"></i></div>
       <div class="moon" id="moon">
         <i class="moon-halo"></i><i class="moon-glow"></i>
         <svg class="moon-disc" viewBox="0 0 100 100" width="76" height="76"><defs><radialGradient id="mgrad" cx="38%" cy="34%" r="74%"><stop offset="0" stop-color="#fffefa"/><stop offset=".5" stop-color="#e9eef9"/><stop offset=".85" stop-color="#b3bed8"/><stop offset="1" stop-color="#8e9bbd"/></radialGradient><radialGradient id="mlimb" cx="50%" cy="50%" r="50%"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1b2a55" stop-opacity=".42"/></radialGradient></defs><circle cx="50" cy="50" r="48" fill="url(#mgrad)"/><g fill="#7f8cae" opacity=".34"><path d="M24 34c6-9 17-12 22-6 3 6-5 9-4 15s-8 8-14 4-8-7-4-13z"/><path d="M56 22c7-3 14 0 14 6s-8 6-11 10-7 0-7-6 1-8 4-10z"/><path d="M52 58c8-4 18 0 18 8s-8 14-16 12-10-6-9-12 3-6 7-8z"/><circle cx="28" cy="66" r="6"/><circle cx="74" cy="48" r="3.4"/><circle cx="44" cy="20" r="2.6"/><circle cx="66" cy="74" r="3"/></g><g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"><circle cx="28" cy="66" r="6"/><circle cx="74" cy="48" r="3.4"/><circle cx="66" cy="74" r="3"/></g><circle cx="50" cy="50" r="48" fill="url(#mlimb)"/></svg>
@@ -180,7 +190,6 @@ html.ld:not(.ldgo) main,html.ld:not(.ldgo) .nav,html.ld:not(.ldgo) .prog,html.ld
       <div class="clouds" id="clouds"></div>
       <div class="birds"><svg class="bird" viewBox="0 0 24 10" style="top:14%;--du:74s;--de:-20s"><path d="M1 8Q6 1 12 7Q18 1 23 8"/></svg><svg class="bird" viewBox="0 0 24 10" style="top:22%;--du:92s;--de:-61s;width:18px"><path d="M1 8Q6 1 12 7Q18 1 23 8"/></svg></div>
       <div class="haze"></div>
-      <div class="hship" aria-hidden="true"><svg class="hsvg" viewBox="0 0 640 168"><use href="#titanic"/></svg></div>
       <div class="mist"></div>
     </div>
     <div class="sea" id="sea">
@@ -193,22 +202,49 @@ html.ld:not(.ldgo) main,html.ld:not(.ldgo) .nav,html.ld:not(.ldgo) .prog,html.ld
         <div class="shafts"><i></i><i></i><i></i><i></i></div>
         <canvas id="deep" aria-hidden="true"></canvas>
         <div class="tone"></div><svg class="whale" viewBox="0 0 400 120" aria-hidden="true"><path d="M8 62C60 30 150 22 230 40C290 52 330 36 392 14C382 44 372 62 392 98C330 76 290 84 230 92C150 108 70 96 8 62Z" fill="currentColor"/><path d="M120 86C140 104 170 112 196 108C178 98 150 94 120 86Z" fill="currentColor"/></svg><div class="orbs"><i style="--x:8%;--s:14px;--d:19s;--e:-2s"></i><i style="--x:17%;--s:8px;--d:25s;--e:-11s"></i><i style="--x:27%;--s:18px;--d:22s;--e:-6s"></i><i style="--x:36%;--s:10px;--d:28s;--e:-17s"></i><i style="--x:46%;--s:12px;--d:20s;--e:-9s"></i><i style="--x:55%;--s:20px;--d:24s;--e:-3s"></i><i style="--x:64%;--s:9px;--d:27s;--e:-15s"></i><i style="--x:73%;--s:15px;--d:21s;--e:-8s"></i><i style="--x:83%;--s:11px;--d:26s;--e:-13s"></i><i style="--x:92%;--s:16px;--d:23s;--e:-5s"></i></div>
-        <div class="jelly j1"><svg class="jf" viewBox="0 0 60 100" aria-hidden="true"><g class="jb"><path d="M5 38C5 8 55 8 55 38C49 43 41 38 30 43C19 38 11 43 5 38Z" fill="url(#jg)"/><ellipse cx="30" cy="26" rx="14" ry="9" fill="#e6fcff" opacity=".22"/><path d="M5 38C5 8 55 8 55 38" fill="none" stroke="#bff4ff" stroke-opacity=".5" stroke-width="1"/></g><g class="jt" fill="none" stroke="#a6edff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"><path d="M14 42C10 58 18 70 12 90"/><path d="M22 43C20 60 28 72 22 96"/><path d="M30 43C32 60 24 74 31 99"/><path d="M38 43C40 58 32 72 40 94"/><path d="M46 42C50 56 42 70 48 88"/></g></svg></div>
+        <div class="afish" id="afish"></div><div class="jelly j1"><svg class="jf" viewBox="0 0 60 100" aria-hidden="true"><g class="jb"><path d="M5 38C5 8 55 8 55 38C49 43 41 38 30 43C19 38 11 43 5 38Z" fill="url(#jg)"/><ellipse cx="30" cy="26" rx="14" ry="9" fill="#e6fcff" opacity=".22"/><path d="M5 38C5 8 55 8 55 38" fill="none" stroke="#bff4ff" stroke-opacity=".5" stroke-width="1"/></g><g class="jt" fill="none" stroke="#a6edff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"><path d="M14 42C10 58 18 70 12 90"/><path d="M22 43C20 60 28 72 22 96"/><path d="M30 43C32 60 24 74 31 99"/><path d="M38 43C40 58 32 72 40 94"/><path d="M46 42C50 56 42 70 48 88"/></g></svg></div>
         <div class="seabed" id="seabed">
           <div class="sb-glow"></div>
           <svg class="dunes" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path fill="url(#dg)" d="M0 86C110 56 210 92 330 74S560 38 700 70S960 98 1080 64S1160 70 1200 78V200H0Z"/><path fill="none" stroke="rgba(140,215,255,.4)" stroke-width="1.4" vector-effect="non-scaling-stroke" d="M0 86C110 56 210 92 330 74S560 38 700 70S960 98 1080 64S1160 70 1200 78"/><path fill="#020a18" d="M0 130C140 108 260 138 400 120S700 102 860 126S1100 134 1200 118V200H0Z"/></svg>
-          <svg class="kelp k1" viewBox="0 0 60 150" aria-hidden="true"><g class="kb"><path d="M30 150C18 118 42 96 28 66C18 42 36 22 30 2" /><path d="M20 150C8 124 24 108 14 84C8 70 16 58 12 44" /><path d="M42 150C52 122 36 106 48 82C54 68 46 58 50 44"/></g></svg><svg class="kelp k2" viewBox="0 0 60 150" aria-hidden="true"><g class="kb"><path d="M30 150C18 118 42 96 28 66C18 42 36 22 30 2" /><path d="M20 150C8 124 24 108 14 84C8 70 16 58 12 44" /><path d="M42 150C52 122 36 106 48 82C54 68 46 58 50 44"/></g></svg><svg class="kelp k3" viewBox="0 0 60 150" aria-hidden="true"><g class="kb"><path d="M30 150C18 118 42 96 28 66C18 42 36 22 30 2" /><path d="M20 150C8 124 24 108 14 84C8 70 16 58 12 44" /><path d="M42 150C52 122 36 106 48 82C54 68 46 58 50 44"/></g></svg><svg class="kelp k4" viewBox="0 0 60 150" aria-hidden="true"><g class="kb"><path d="M30 150C18 118 42 96 28 66C18 42 36 22 30 2" /><path d="M20 150C8 124 24 108 14 84C8 70 16 58 12 44" /><path d="M42 150C52 122 36 106 48 82C54 68 46 58 50 44"/></g></svg><svg class="kelp k5" viewBox="0 0 60 150" aria-hidden="true"><g class="kb"><path d="M30 150C18 118 42 96 28 66C18 42 36 22 30 2" /><path d="M20 150C8 124 24 108 14 84C8 70 16 58 12 44" /><path d="M42 150C52 122 36 106 48 82C54 68 46 58 50 44"/></g></svg>
+          <svg class="corals corals2" id="corals2" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" focusable="false"></svg><svg class="kelp k1" viewBox="0 0 60 150" aria-hidden="true"><g class="kb"><path d="M30 150C18 118 42 96 28 66C18 42 36 22 30 2" /><path d="M20 150C8 124 24 108 14 84C8 70 16 58 12 44" /><path d="M42 150C52 122 36 106 48 82C54 68 46 58 50 44"/></g></svg><svg class="kelp k2" viewBox="0 0 60 150" aria-hidden="true"><g class="kb"><path d="M30 150C18 118 42 96 28 66C18 42 36 22 30 2" /><path d="M20 150C8 124 24 108 14 84C8 70 16 58 12 44" /><path d="M42 150C52 122 36 106 48 82C54 68 46 58 50 44"/></g></svg><svg class="kelp k3" viewBox="0 0 60 150" aria-hidden="true"><g class="kb"><path d="M30 150C18 118 42 96 28 66C18 42 36 22 30 2" /><path d="M20 150C8 124 24 108 14 84C8 70 16 58 12 44" /><path d="M42 150C52 122 36 106 48 82C54 68 46 58 50 44"/></g></svg><svg class="kelp k4" viewBox="0 0 60 150" aria-hidden="true"><g class="kb"><path d="M30 150C18 118 42 96 28 66C18 42 36 22 30 2" /><path d="M20 150C8 124 24 108 14 84C8 70 16 58 12 44" /><path d="M42 150C52 122 36 106 48 82C54 68 46 58 50 44"/></g></svg><svg class="kelp k5" viewBox="0 0 60 150" aria-hidden="true"><g class="kb"><path d="M30 150C18 118 42 96 28 66C18 42 36 22 30 2" /><path d="M20 150C8 124 24 108 14 84C8 70 16 58 12 44" /><path d="M42 150C52 122 36 106 48 82C54 68 46 58 50 44"/></g></svg>
           <i class="bd" style="left:12%;bottom:16%"></i><i class="bd" style="left:31%;bottom:11%;animation-delay:-1s"></i><i class="bd" style="left:47%;bottom:19%;animation-delay:-2s"></i><i class="bd" style="left:66%;bottom:9%;animation-delay:-.5s"></i><i class="bd" style="left:84%;bottom:17%;animation-delay:-1.6s"></i><i class="bd" style="left:93%;bottom:8%;animation-delay:-2.4s"></i>
         </div>
         <div class="vig"></div>
       </div>
     </div>
 
+
+      <div class="reef" id="reef"><div class="rbeams"><i></i><i></i><i></i><i></i></div><div id="rfish"></div>
+        <div class="turtle" id="turtle"><div class="tb"><svg class="tsvg" viewBox="0 0 260 140" focusable="false">
+          <defs><linearGradient id="tsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fae5a"/><stop offset=".55" stop-color="#4f7d3c"/><stop offset="1" stop-color="#2f5a3a"/></linearGradient><linearGradient id="tsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3cf8c"/><stop offset="1" stop-color="#7f9a5c"/></linearGradient></defs>
+          <g class="tf tf2"><path d="M146 74C164 80 176 92 166 108C160 118 146 124 132 126C142 116 142 102 138 86Z" fill="#6b8650"/></g>
+          <g class="tf tf3"><path d="M58 78C46 84 36 94 22 98C36 100 50 96 64 88Z" fill="url(#tsk)"/></g>
+          <path d="M184 60C196 54 218 55 232 66C236 73 228 80 212 81C200 81 190 77 184 70Z" fill="url(#tsk)"/>
+          <path d="M213 72Q222 74 230 70" stroke="#44603a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <circle cx="218" cy="65.5" r="2.7" fill="#0b1a14"/><circle cx="218.9" cy="64.7" r=".9" fill="#fff"/>
+          <path d="M40 72C44 36 100 18 140 25C174 31 190 52 192 74C152 88 80 90 40 72Z" fill="url(#tsh)"/>
+          <path d="M60 52C84 40 124 36 160 44M52 64C86 52 140 50 182 62M96 33C100 54 98 70 94 82M136 28C142 50 142 68 138 84M170 40C170 56 170 66 168 78" stroke="#1d3d24" stroke-opacity=".5" stroke-width="2" fill="none"/>
+          <path d="M44 74C82 90 152 88 192 76" stroke="#e1e6a6" stroke-opacity=".8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M70 44C96 30 130 28 156 34" stroke="#fff" stroke-opacity=".3" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <g class="tf tf1"><path d="M150 80C170 86 178 102 162 118C152 128 132 134 112 136C128 126 134 112 132 92Z" fill="url(#tsk)"/><path d="M150 84C164 92 166 104 156 114" stroke="#5a7442" stroke-opacity=".5" stroke-width="1.6" fill="none"/></g>
+        </svg></div></div>
+        <svg class="corals" id="corals" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" focusable="false"></svg>
+      </div>
       <div class="waves" id="waves"></div>
       <div class="glint sun-glint" id="glintSun"></div>
       <div class="glint moon-glint" id="glintMoon"></div>
       <div class="hline"></div>
     </div>
+    <div class="yacht" id="yacht" aria-hidden="true"><div class="yb">
+      <svg class="ysvg" viewBox="0 0 600 150" focusable="false">
+        <path class="ywake" d="M404 111L600 118L404 120Z" fill="#fff" opacity=".5"/>
+        <ellipse cx="214" cy="117" rx="214" ry="3.4" fill="#001a40" opacity=".3"/>
+        <use href="#ybody"/>
+        <g mask="url(#ymask)" transform="translate(0 228) scale(1 -1)"><use href="#ybody"/></g>
+        <path class="ybow" d="M4 111Q18 100 36 106Q24 108 14 118Z" fill="#fff" opacity=".9"/>
+        <path d="M40 114Q220 120 392 114" stroke="#fff" stroke-width="2" fill="none" opacity=".55"/>
+      </svg>
+    </div></div>
   </div>
   <div class="shade" id="shade"></div>
 </div>
@@ -239,7 +275,7 @@ html.ld:not(.ldgo) main,html.ld:not(.ldgo) .nav,html.ld:not(.ldgo) .prog,html.ld
 <section class="hero" id="home">
   <div class="wrap hero-in">
     <span class="badge rv"><i class="pulse"></i>Menerima project baru</span>
-    <h1 class="rv" style="--d:.05s"><span class="h1-main">Solusi Digital untuk Bisnis yang</span><em class="rotw" id="rot"><span class="on">Lebih Modern.</span><span>Lebih Menjual.</span><span>Lebih Cepat.</span></em></h1>
+    <h1 class="rv" style="--d:.05s"><span class="h1-main">Solusi Digital untuk Bisnis yang</span><em class="rotw" id="rot"><span class="on">Lebih Menjual.</span></em></h1>
     <p class="hdesc rv" style="--d:.1s">Saya membantu bisnis, usaha, dan organisasi membangun website, sistem informasi, serta solusi digital yang modern, praktis, dan sesuai kebutuhan.</p>
     <div class="hbtns rv" style="--d:.14s"><a class="btn wa lg" data-wa href="#"><span data-icon="whatsapp"></span>Konsultasi Gratis</a><a class="btn out lg" href="#portfolio">Lihat Portfolio<span data-icon="arrow"></span></a></div>
     <ul class="hstats glass rv" id="stats" style="--d:.18s"></ul>

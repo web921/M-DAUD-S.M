@@ -1,5 +1,5 @@
 /* =====================================================================
-   RAJIB DIGITAL — Living Sky & Deep Ocean  (style.css)
+   JASADAUD.ONLINE — Ocean Infinity · Living World  (style.css)
    Warna langit/laut/kaca dikendalikan JS (sky.js) lewat CSS variables.
    Nilai default di :root = suasana siang, dipakai bila JS tidak jalan.
    ===================================================================== */
@@ -893,7 +893,7 @@ html.lite .sec::before{opacity:.7}
 
 /* ===== v24 — Quiet Deep: cahaya di kedalaman (tema lagu "Don't Give Up", 76 BPM) ===== */
 :root{--beat:3.158s;--amb:255,176,96}
-.wreck,.hship,.ld-ship{display:none!important}
+.wreck,.ld-ship{display:none!important}
 .tone{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,38,52,.0),rgba(8,34,46,.38) 55%,rgba(6,24,34,.55))}
 .sb-glow{background:radial-gradient(ellipse 60% 55% at 60% 80%,rgba(var(--amb),.30),rgba(var(--amb),.08) 45%,transparent 72%)!important}
 .orbs{position:absolute;inset:0;overflow:hidden;opacity:calc(.55 + var(--deep-op,.2)*.4);transition:opacity 2.4s ease}
@@ -923,9 +923,116 @@ html.lite *{-webkit-backdrop-filter:none!important;backdrop-filter:none!importan
 
 /* ===== v26 — kurangi animasi tidak penting (fokus: parallax, siang/malam, ombak, cahaya lentera, reveal) ===== */
 .fl,.bglow,.cta-glow,.pc-glow,.pc-halo,.pc-halo::after,.pc-ray,.pc-img,.pc-live i,.pb-dot,.pulse,
-.inst-nav .inst-ic,.inst-ring,.mus-ring,.mus-eq u,.shafts i,.kelp,.caustic .c2,.glint i{animation:none!important}
-.pc-b,.jelly,.bd,.bird,.whale,.rain,#deep{display:none!important}
+.inst-nav .inst-ic,.inst-ring,.mus-ring,.mus-eq u,.caustic .c2,.glint i{animation:none!important}
+.pc-b,.whale,.rain,#deep{display:none!important}
 .inst-ring,.mus-ring{display:none}
 .mus-eq u{height:6px}.mus-eq u:nth-child(2){height:9px}.mus-eq u:nth-child(3){height:4px}
 .orbs i:nth-child(n+8){display:none}
 @media(max-width:700px){.orbs i:nth-child(n+6){display:none}.caustic .c1{animation:none!important}}
+
+
+/* =====================================================================
+   v27 — LIVING REEF: dunia lebih hidup & nyata, tetap ringan
+   Prinsip: semua gerak = transform/opacity (dikerjakan compositor, nyaris tanpa CPU).
+   Elemen dibangun sekali oleh sky.js; dijeda saat tidak terlihat / saat scroll; mati di mode lite.
+   ===================================================================== */
+:root{--ship:#f4f8fc;--ship-sh:#b9c8da;--life-op:1}
+
+/* matahari: sinar berputar sangat pelan */
+.sun-rays{width:min(1200px,175vw);height:min(1200px,175vw);-webkit-mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 24%,transparent 62%);mask:radial-gradient(circle,#000 0,rgba(0,0,0,.5) 24%,transparent 62%)}
+.sun-rays::before{content:"";position:absolute;inset:0;border-radius:50%;will-change:transform;animation:rays 200s linear infinite;
+  background:repeating-conic-gradient(from 8deg,rgba(var(--glow),.17) 0 2.2deg,transparent 2.2deg 8deg,rgba(var(--glow),.08) 8deg 9.6deg,transparent 9.6deg 21deg)}
+@keyframes rays{to{transform:rotate(360deg)}}
+
+/* camar */
+.bird{width:30px;height:13px;stroke-width:1.9}
+.birds .bird:nth-child(2){width:22px}
+
+/* yacht berlayar di horizon (menembus garis laut, bergoyang di ombak) */
+.yacht{--yw:clamp(176px,24vw,380px);--wl:58px;position:absolute;left:0;top:calc(var(--hz) + var(--wl) - var(--yw)*.188);width:var(--yw);z-index:2;pointer-events:none;will-change:transform;animation:sail 230s linear -88s infinite}
+.yb{transform-origin:50% 88%;animation:ybob 5.6s ease-in-out infinite alternate}
+.ysvg{width:100%;height:auto;overflow:visible}
+.ywake{transform-box:fill-box;transform-origin:0 50%;animation:wake 3.2s ease-in-out infinite alternate}
+@keyframes sail{from{transform:translate3d(116vw,0,0)}to{transform:translate3d(-62vw,0,0)}}
+@keyframes ybob{from{transform:translate3d(0,-1px,0) rotate(-.45deg)}to{transform:translate3d(0,2.2px,0) rotate(.6deg)}}
+@keyframes wake{to{transform:scaleX(1.14);opacity:.26}}
+
+/* zona air di hero: sinar dari permukaan, ikan, penyu, terumbu */
+.reef{position:absolute;left:0;right:0;top:0;height:calc(var(--vh) - var(--hz) + 40px);overflow:hidden;pointer-events:none}
+/* malam/senja: seluruh zona terumbu menggelap mengikuti jam (lapisan statis) */
+.reef::after{content:"";position:absolute;inset:0;background:rgba(2,12,38,calc((1 - var(--life-op))*1.5))}
+.rbeams{position:absolute;left:0;right:0;top:0;height:80%;-webkit-mask-image:linear-gradient(#000 0,transparent);mask-image:linear-gradient(#000 0,transparent);opacity:calc(.1 + var(--ray,.3)*1.1)}
+.rbeams i{position:absolute;top:-6%;height:112%;width:12vw;left:calc(var(--lx) - 28vw);background:linear-gradient(180deg,rgba(var(--glow),.36),rgba(var(--glow),.07) 62%,transparent);transform-origin:50% 0;transform:rotate(15deg);will-change:transform,opacity;animation:shaft 10s ease-in-out infinite alternate}
+.rbeams i:nth-child(2){left:calc(var(--lx) - 12vw);width:7vw;animation-duration:13s;animation-delay:-3s}
+.rbeams i:nth-child(3){left:calc(var(--lx) + 4vw);width:10vw;animation-duration:11.5s;animation-delay:-6s}
+.rbeams i:nth-child(4){left:calc(var(--lx) + 20vw);width:6vw;animation-duration:14s;animation-delay:-1.5s}
+
+.school{position:absolute;left:0;top:var(--y);width:var(--w,150px);height:var(--h,70px);opacity:var(--o,1);will-change:transform;animation:swimR var(--du,50s) linear var(--de,0s) infinite,sbob var(--bb,6s) ease-in-out infinite alternate}
+.school.rev{animation-name:swimL,sbob}
+.sw{position:absolute;inset:0;animation:wig .9s ease-in-out infinite alternate}
+.fsh{position:absolute;max-width:none;height:auto;display:block}
+.school.rev .fsh{transform:scaleX(-1)}
+@keyframes swimR{from{transform:translate3d(-26vw,0,0)}to{transform:translate3d(112vw,0,0)}}
+@keyframes swimL{from{transform:translate3d(112vw,0,0)}to{transform:translate3d(-26vw,0,0)}}
+@keyframes sbob{from{translate:0 -7px}to{translate:0 9px}}
+@keyframes wig{from{transform:skewY(-2.5deg)}to{transform:skewY(2.5deg) scaleX(.97)}}
+
+.turtle{position:absolute;left:0;top:var(--ty,50%);width:var(--tw,clamp(170px,19vw,300px));will-change:transform;animation:tglide 130s linear -44s infinite}
+.tb{transform-origin:50% 50%;animation:tpitch 7s ease-in-out infinite alternate}
+.tsvg{width:100%;height:auto;overflow:visible}
+.tf{transform-box:fill-box;animation:tflip 2.8s ease-in-out infinite alternate}
+.tf1,.tf2{transform-origin:12% 8%}.tf2{animation-delay:-1.4s}
+.tf3{transform-origin:92% 20%;animation-duration:2.2s}
+@keyframes tglide{from{transform:translate3d(-30vw,0,0)}to{transform:translate3d(112vw,0,0)}}
+@keyframes tpitch{from{transform:translate3d(0,-6px,0) rotate(-3deg)}to{transform:translate3d(0,8px,0) rotate(2deg)}}
+@keyframes tflip{from{transform:rotate(-17deg)}to{transform:rotate(15deg)}}
+
+.corals{position:absolute;left:0;bottom:0;width:100%;height:clamp(120px,26vh,240px);max-width:none}
+.corals2{height:58%;bottom:3%;opacity:.7}
+
+/* kedalaman: ikan + salju laut + ubur-ubur */
+.afish{position:absolute;inset:0;overflow:hidden;opacity:0}
+.afish::before,.afish::after{content:"";position:absolute;left:0;top:-300px;width:100%;height:calc(100% + 600px);will-change:transform;animation:snowfall 52s linear infinite;
+  background:
+   radial-gradient(circle 1.6px at 20% 30%,rgba(215,238,255,.7),transparent),radial-gradient(circle 1.2px at 72% 12%,rgba(215,238,255,.55),transparent),radial-gradient(circle 1.9px at 46% 76%,rgba(215,238,255,.6),transparent),radial-gradient(circle 1.3px at 88% 58%,rgba(215,238,255,.55),transparent);
+  background-size:260px 300px,260px 300px,260px 300px,260px 300px}
+.afish::after{animation-duration:84s;opacity:.65;
+  background:radial-gradient(circle 1.1px at 30% 40%,rgba(215,238,255,.6),transparent),radial-gradient(circle 1.4px at 80% 80%,rgba(215,238,255,.5),transparent);background-size:190px 150px,190px 150px;background-position:60px 20px,20px 70px}
+@keyframes snowfall{to{transform:translate3d(0,300px,0)}}
+.jelly.j1,.jelly.j2{display:block}
+
+/* kerja bareng browser: jeda saat tidak terlihat / saat jari menggeser */
+html.sky-off .yacht,html.sky-off .yacht *{animation-play-state:paused!important}
+html.surf-off .reef *,html.surf-off .reef *::before{animation-play-state:paused!important}
+html.abyss-off :is(.afish,.afish *,.afish::before,.afish::after,.jelly,.jelly *,.shafts i,.caustic i){animation-play-state:paused!important}
+html.scrolling :is(.yacht,.yacht *,.reef *,.afish,.afish *,.afish::before,.afish::after,.sun-rays::before){animation-play-state:paused!important}
+
+/* mode ringan / HP lemah */
+html.lite .sun-rays,html.lite .afish,html.lite .rbeams i:nth-child(n+3),html.lite .jelly{display:none}
+html.lite .yb,html.lite .ywake,html.lite .sw,html.lite .tb,html.lite .tf{animation:none}
+@media(max-width:699px){
+  .sun-rays{display:none}
+  .yacht{--yw:clamp(150px,46vw,210px);--wl:30px}
+  .turtle{--tw:clamp(120px,34vw,170px)}
+  .rbeams i:nth-child(n+3),.afish::after{display:none}
+  .corals{height:clamp(96px,17vh,150px)}
+  .j2{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .yacht,.yb,.ywake,.school,.sw,.turtle,.tb,.tf,.rbeams i,.sun-rays::before,.afish::before,.afish::after{animation:none!important}
+  .yacht{transform:translate3d(56vw,0,0)}.school{transform:translate3d(var(--x0,30vw),0,0)}.turtle{transform:translate3d(62vw,0,0)}
+}
+
+/* layanan: bento asimetris di layar lebar (6 kolom: 4+2 / 2+4 / 3+3) */
+@media(min-width:1100px){
+  .bento{grid-template-columns:repeat(6,1fr)}
+  .bento>article:nth-child(1){grid-column:span 4}.bento>article:nth-child(2){grid-column:span 2}
+  .bento>article:nth-child(3){grid-column:span 2}.bento>article:nth-child(4){grid-column:span 4}
+  .bento>article:nth-child(5),.bento>article:nth-child(6){grid-column:span 3}
+  .bento>article:nth-child(1),.bento>article:nth-child(4){display:grid;grid-template-columns:auto 1fr minmax(210px,.6fr);grid-template-areas:"ic tx ul" "ic tx lnk";column-gap:26px;row-gap:6px;align-items:center}
+  .bento>article:nth-child(1),.bento>article:nth-child(4){align-content:center}
+  .bento>article:nth-child(1)>.ic,.bento>article:nth-child(4)>.ic{grid-area:ic;width:68px;height:68px;font-size:1.9rem;border-radius:20px}
+  .bento>article:nth-child(1)>.tx,.bento>article:nth-child(4)>.tx{grid-area:tx}
+  .bento>article:nth-child(1)>ul,.bento>article:nth-child(4)>ul{grid-area:ul;margin-top:0}
+  .bento>article:nth-child(1)>.lnk,.bento>article:nth-child(4)>.lnk{grid-area:lnk}
+}

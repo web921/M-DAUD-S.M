@@ -106,7 +106,7 @@ function init() {
 
   /* ---------- HERO: statistik + visual dari screenshot nyata ---------- */
   const cats = [...new Set(P.map(p => p.filter))];
-  $("#stats").innerHTML = [[P.length + "+", "Proyek nyata"], [cats.length, "Kategori proyek"], ["100%", "Responsive HP & PC"]].map(s => `<li><b>${s[0]}</b><span class="l">${s[1]}</span></li>`).join("");
+  $("#stats").innerHTML = [[P.length + "+", "Proyek Nyata"], [CONFIG.services.length, "Kategori Layanan"], ["100%", "Responsive HP & PC"]].map(s => `<li><b>${s[0]}</b><span class="l">${s[1]}</span></li>`).join("");
   /* kata berganti di judul hero */
   const rot = $$("#rot span"); let ri = 0;
   if (rot.length > 1 && !reduce) setInterval(() => { if (document.hidden) return; rot[ri].classList.remove("on"); ri = (ri + 1) % rot.length; rot[ri].classList.add("on"); }, 2600);
