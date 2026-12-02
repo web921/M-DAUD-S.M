@@ -224,7 +224,7 @@
 
   /* ---------- v27: KEHIDUPAN — karang, kawanan ikan, penyu (dibangun sekali; gerak = animasi CSS transform) ---------- */
   function mkRnd(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  var CPAL = ['#ff5f8a', '#ff8a4c', '#b46bff', '#22b8e8', '#ff4d6d', '#f78fb3'], CTIP = ['#ffd0dd', '#ffe0bd', '#ead3ff', '#b9f4ff', '#ffc2cc', '#ffe0ec'], CBACK = ['#3f78b8', '#4a86c4', '#5b73bd', '#3a93b9'];
+  var CPAL = ['#c4776b', '#d49b63', '#9a86b6', '#4da3b4', '#b8666a', '#d3a193'], CTIP = ['#efcfc4', '#efd9b8', '#d9cce6', '#c2e6ea', '#ebc3c0', '#efd9d0'], CBACK = ['#2f5d8a', '#386a95', '#42608a', '#2f7896'];
   var CW = [15, 10.5, 7.2, 5];
   /* karang digambar dari goresan (stroke) yang dikelompokkan per warna & tebal => hanya ±30 elemen SVG, statis */
   function coralArt(seed, n) {
@@ -270,7 +270,7 @@
     });
     return out;
   }
-  var FP = { y: ['#ffd43b', '#ff9f1c'], b: ['#5fe3ff', '#2f84e6'], o: ['#ff935c', '#e0522b'], s: ['#d6ebff', '#86a9d6'], g: ['#a4efae', '#3da86b'] };
+  var FP = { y: ['#f0d36e', '#dca13c'], b: ['#7fd6ea', '#3f86c4'], o: ['#e99a6c', '#c8683f'], s: ['#d9e8f4', '#8fb0cf'], g: ['#a9dcae', '#4a9f72'] };
   function school(o) {
     var pl = FP[o.k], i, h = '<div class="school' + (o.rev ? ' rev' : '') + '" style="--y:' + o.y + '%;--du:' + o.du + 's;--de:-' + o.de + 's;--w:' + o.w + 'px;--h:' + o.h + 'px;--o:' + o.op + ';--bb:' + (4.5 + rnd() * 3).toFixed(1) + 's;--x0:' + ((10 + rnd() * 70) | 0) + 'vw"><div class="sw">';
     for (i = 0; i < o.n; i++) {

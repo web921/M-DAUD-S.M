@@ -6,7 +6,7 @@ Isi website sama dengan RAJIB-DIGITAL-v6 (menu, hero, layanan, 19 portfolio, ten
 - FAQ ada di `index.html` (`id="faqlist"`) dan JSON-LD FAQ.
 - Domain tetap `jasadaud.online` (file `CNAME`, canonical, og:url).
 - Upload SEMUA isi folder ke root repo; hapus file lama (`img/testi`, `img/arsip`, dll).
-- Setelah update: naikkan `VER` di `sw.js` dan `?v=` di `index.html`, `SHELL` di `sw.js` (sekarang v27).
+- Setelah update: naikkan `VER` di `sw.js` dan `?v=` di `index.html`, `SHELL` di `sw.js` (sekarang v28).
 - Uji waktu: `?jam=18:30` atau `?jam=05:00&speed=3600`.
 
 
@@ -129,7 +129,7 @@ Titanic: muncul di horizon (langit) dan sebagai bayangan di dasar laut (`.wreck`
 - Hero: judul tetap **"Solusi Digital untuk Bisnis yang Lebih Menjual."** (tidak lagi berganti kata); statistik: 19+ Proyek Nyata · 6 Kategori Layanan · 100% Responsive HP & PC.
 - Layanan: bento asimetris di layar ≥1100px (4+2 / 2+4 / 3+3); HP & tablet tetap 1–2 kolom.
 - Loading screen dipersingkat 4 dtk → ±2,3 dtk.
-- **`sw.js` ditulis ulang** (file di ZIP sebelumnya kosong): halaman network-first, aset stale-while-revalidate, audio tidak di-cache, cache lama otomatis dihapus. Versi cache `jasadaud-v27`.
+- **`sw.js` ditulis ulang** (file di ZIP sebelumnya kosong): halaman network-first, aset stale-while-revalidate, audio tidak di-cache, cache lama otomatis dihapus. Versi cache `jasadaud-v28`.
 - Titanic (siluet yang sudah lama disembunyikan) dihapus dari HTML/CSS.
 
 **Mengatur kehidupan** (`sky.js`, fungsi `buildLife`): jumlah/kecepatan kawanan ikan ada di pemanggilan `school({...})` (`n` = jumlah ikan, `du` = durasi seberang layar, `y` = tinggi %). Ukuran/posisi yacht: variabel `--yw` & `--wl` pada `.yacht` di `style.css`. Penyu: `.turtle`.
@@ -139,3 +139,10 @@ Titanic: muncul di horizon (langit) dan sebagai bayangan di dasar laut (`.wreck`
 - Durasi total 4 detik (3,4 dtk animasi + 0,6 dtk fade). Ubah `D` dan `FADE` di skrip loader pada `index.html` bila perlu.
 - Hanya `transform` dan `opacity` (ringan), mendukung `prefers-reduced-motion`; teks pesan & kedalaman tetap jalan.
 - Delay reveal hero di `style.css` disesuaikan (3,5 dtk) agar muncul saat loader memudar.
+
+## v28 — Ocean Luxury redesign (seluruh section)
+- **Design system** baru di akhir `style.css` (blok "v28"): palet aqua/sky/seafoam/pasir, tipografi tegak tanpa italic, kartu navy padat (bukan kaca pelangi), tombol dengan hover/active halus.
+- **PC**: hero editorial rata-kiri, layanan grid 3×2 rata, portfolio dengan proyek pertama tampil besar (span 2 kolom), navbar pil yang lebih ramping.
+- **HP**: keunggulan 2×2, layanan 1 kolom, hero ringkas, tombol WhatsApp kecil di kanan-bawah, tombol musik kecil di kiri-bawah, tombol "ke atas" disembunyikan di HP, FAB WhatsApp memudar otomatis saat bagian Kontak/Footer terlihat dan saat scroll.
+- **Laut**: palet karang & ikan dibuat natural (tidak neon), kabut perspektif di dasar, tekstur riak berperspektif di permukaan air. Semua aset tetap yang lama.
+- Konflik CSS lama (bento asimetris) dihapus; cache dinaikkan ke `v28`.

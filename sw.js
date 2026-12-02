@@ -1,15 +1,15 @@
 /* =====================================================================
    JasaDaud.online — sw.js (Service Worker)
    - Naikkan VER setiap kali file CSS/JS/HTML diubah agar pengunjung tidak
-     terus mendapat versi lama (sekarang v27).
+     terus mendapat versi lama (sekarang v28).
    - Halaman (HTML): network-first -> selalu terbaru, cadangan dari cache saat offline.
    - CSS/JS/gambar/ikon: stale-while-revalidate -> cepat, lalu diperbarui di belakang layar.
    - Audio (mp3) & domain lain TIDAK di-cache (hemat kuota & aman untuk Range request).
    ===================================================================== */
-const VER = 'v27';
+const VER = 'v28';
 const CACHE = 'jasadaud-' + VER;
 const SHELL = [
-  './', 'index.html', 'style.css?v=27', 'sky.js?v=27', 'deep.js?v=27', 'script.js?v=27',
+  './', 'index.html', 'style.css?v=28', 'sky.js?v=28', 'deep.js?v=28', 'script.js?v=28',
   'manifest.webmanifest', 'img/logo-128.webp', 'icons/icon-192.png',
   'img/cloud1.webp', 'img/cloud2.webp', 'img/cloud3.webp'
 ];

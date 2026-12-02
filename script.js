@@ -129,11 +129,15 @@ function init() {
   const count = f => f === "Semua" ? P.length : P.filter(p => p.filter === f).length;
   $("#flt").innerHTML = filters.map((f, i) => `<button class="chip${i ? "" : " on"}" type="button" aria-pressed="${!i}" data-f="${esc(f)}">${esc(f)}<b>${count(f)}</b></button>`).join("");
   $("#grid").innerHTML = P.map((p, i) => `<article class="gc spot proj" data-f="${esc(p.filter)}" style="--accent:${p.accent}"><div class="shotw"><div class="sbar"><s></s><s></s><s></s><span>${esc(hostOf(p.url))}</span></div><button class="shot" type="button" data-i="${i}" aria-label="Lihat detail ${esc(p.title)}"><img src="${esc(p.img)}" alt="Screenshot website ${esc(p.title)}" width="800" height="500" loading="lazy" decoding="async"></button></div><div class="pb"><div class="pcat"><i></i>${esc(p.cat)}</div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><div class="chips">${p.feat.map(t => `<span>${esc(t)}</span>`).join("")}</div><div class="pact"><button class="btn sm wa" type="button" data-i="${i}">${ico("play")}Preview</button><a class="btn sm ghost" href="${esc(p.url)}" target="_blank" rel="noopener">${ico("ext")}Buka Website</a></div><a class="pwa" target="_blank" rel="noopener" href="${waLink(`Halo Daud, saya tertarik bikin website mirip ${p.title}. Boleh konsultasi?`)}"><span>Mau seperti ini?</span><b>Chat Sekarang →</b></a></div></article>`).join("");
-  const cards = $$("#grid .proj"), LIMIT = 6;
+  const cards = $$("#grid .proj"), wide = matchMedia("(min-width:1000px)"); let LIMIT = wide.matches ? 5 : 6;
   let flt = "Semua", expanded = false, firstR = true;
   const matches = () => P.map((p, i) => i).filter(i => flt === "Semua" || P[i].filter === flt);
   function render() {
+    LIMIT = wide.matches ? 5 : 6;
     const m = matches(), shown = new Set(expanded ? m : m.slice(0, LIMIT));
+    /* PC: proyek pertama tampil besar (showcase) bila 5 kartu terlihat -> grid 3 kolom rapi tanpa sisa */
+    cards.forEach(c => c.classList.remove("feat"));
+    if (wide.matches && !expanded && m.length >= LIMIT) cards[m[0]].classList.add("feat");
     cards.forEach((c, i) => {
       const show = shown.has(i), was = !c.hidden; c.hidden = !show; c.classList.remove("in-anim");
       if (show && !was && !firstR && !reduce) { c.style.animationDelay = ([...shown].indexOf(i) * .05) + "s"; void c.offsetWidth; c.classList.add("in-anim"); }
@@ -150,6 +154,13 @@ function init() {
   });
   $("#moreBtn").onclick = () => { expanded = !expanded; render(); if (!expanded) $("#flt").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); };
   render();
+  (wide.addEventListener ? wide.addEventListener.bind(wide, "change") : wide.addListener.bind(wide))(() => { expanded = false; render(); });
+
+  /* tombol melayang (WhatsApp/musik) memudar saat bagian kontak & footer terlihat agar tidak menutupi konten */
+  if ("IntersectionObserver" in window) {
+    const seen = new Set(), io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); document.documentElement.classList.toggle("nofab", seen.size > 0); }, { threshold: .15 });
+    ["#kontak", "footer"].forEach(q => { const el = document.querySelector(q); if (el) io.observe(el); });
+  }
 
   /* modal detail proyek */
   const dlg = $("#dlg"); let cur = 0, live = false;
