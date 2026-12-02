@@ -602,7 +602,7 @@ h1,h2,.h1-main{text-wrap:balance}
 @media(prefers-reduced-motion:reduce){.pc-glow,.pc-ray,.pc-b{animation:none}.pc-b{display:none}}
 
 /* animasi masuk hero menunggu loading screen selesai */
-html.ld.js .rv{transition-delay:calc(var(--d,0s) + 3.55s)}
+html.ld.js .rv{transition-delay:calc(var(--d,0s) + 3.5s)}
 
 
 /* ===== v12 — kartu foto: lebih sinematik & seimbang di HP ===== */

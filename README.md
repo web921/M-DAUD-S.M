@@ -133,3 +133,9 @@ Titanic: muncul di horizon (langit) dan sebagai bayangan di dasar laut (`.wreck`
 - Titanic (siluet yang sudah lama disembunyikan) dihapus dari HTML/CSS.
 
 **Mengatur kehidupan** (`sky.js`, fungsi `buildLife`): jumlah/kecepatan kawanan ikan ada di pemanggilan `school({...})` (`n` = jumlah ikan, `du` = durasi seberang layar, `y` = tinggi %). Ukuran/posisi yacht: variabel `--yw` & `--wl` pada `.yacht` di `style.css`. Penyu: `.turtle`.
+
+## v27.1 — Loading screen 4 detik (tema Ocean)
+- Loading screen dibuat ulang: kamera turun dari langit/permukaan laut (kapal & ombak) ke laut dalam, warna biru–turquoise sesuai tema (sebelumnya oranye).
+- Durasi total 4 detik (3,4 dtk animasi + 0,6 dtk fade). Ubah `D` dan `FADE` di skrip loader pada `index.html` bila perlu.
+- Hanya `transform` dan `opacity` (ringan), mendukung `prefers-reduced-motion`; teks pesan & kedalaman tetap jalan.
+- Delay reveal hero di `style.css` disesuaikan (3,5 dtk) agar muncul saat loader memudar.
